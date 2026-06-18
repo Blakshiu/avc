@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AVC — Perguntas &amp; Respostas | Expo UNIFG 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,500..900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --bg-page:#fbf2f0;
+  --bg-page-deep:#f3dde2;
+  --card-white:#fffaf8;
+  --rose:#c05c79;
+  --rose-deep:#8f4059;
+  --rose-soft:#f1cdd6;
+  --rose-soft-deep:#d99aac;
+  --rose-line:#e6bcc8;
+  --rose-pale:#f8e1e8;
+  --ink-soft:#5b3a44;
+  --face-dark:#3d2630;
+  --muted:#a9818c;
+  --shadow-deep:0 26px 50px -22px rgba(143,64,89,.35);
+  --shadow-soft:0 8px 18px -10px rgba(143,64,89,.3);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% -10%, var(--bg-page-deep), transparent 55%),
+    radial-gradient(circle at 90% 100%, var(--rose-soft), transparent 45%),
+    var(--bg-page);
+  color:var(--ink-soft);
+  font-family:'Nunito',-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.display{font-family:'Fraunces',serif;}
+.script{font-family:'Caveat',cursive;}
+button{font-family:inherit;}
+button:focus-visible, .grid-tile:focus-visible{
+  outline:3px solid var(--rose-deep);
+  outline-offset:3px;
+}
+.hidden{display:none !important;}
+
+/* ============================= LAYOUT ============================= */
+.app-shell{
+  max-width:560px;
+  margin:0 auto;
+  padding:30px 20px 44px;
+  min-height:100vh;
+  position:relative;
+}
+.screen{display:flex; flex-direction:column; gap:18px;}
+
+/* ============================= DECORATIVE HEARTS ============================= */
+.deco-heart{
+  position:absolute;
+  color:var(--rose-soft-deep);
+  pointer-events:none;
+  line-height:1;
+}
+.spark{color:var(--rose); font-size:18px; display:inline-block; transform:rotate(-6deg);}
+.spark-sm{color:var(--rose-deep); font-size:11px; display:inline-block;}
+.heart-tiny{color:var(--rose); font-size:13px;}
+
+/* ============================= COVER CARD ============================= */
+.cover-card{
+  width:min(380px,88vw);
+  margin:6px auto 0;
+  padding:38px 22px 26px;
+  border-radius:30px;
+  background:var(--card-white);
+  border:2px solid var(--rose-line);
+  box-shadow:var(--shadow-deep);
+  position:relative;
+  text-align:center;
+}
+.hole-punch{
+  position:absolute; top:14px; left:50%; transform:translateX(-50%);
+  width:13px; height:13px; border-radius:50%;
+  background:#dcd5d3;
+}
+.hearts-ring{position:absolute; inset:0; overflow:hidden; border-radius:30px;}
+.hearts-ring .deco-heart:nth-child(1){top:9%; left:13%; font-size:15px; transform:rotate(-8deg);}
+.hearts-ring .deco-heart:nth-child(2){top:6%; left:73%; font-size:13px; transform:rotate(6deg);}
+.hearts-ring .deco-heart:nth-child(3){top:16%; left:4%; font-size:11px; transform:rotate(4deg); opacity:.75;}
+.hearts-ring .deco-heart:nth-child(4){top:18%; left:88%; font-size:16px; transform:rotate(-5deg);}
+.hearts-ring .deco-heart:nth-child(5){top:27%; left:20%; font-size:11px; opacity:.7;}
+.hearts-ring .deco-heart:nth-child(6){top:29%; left:80%; font-size:12px; opacity:.75;}
+.hearts-ring .deco-heart:nth-child(7){top:2%; left:46%; font-size:12px; opacity:.6;}
+
+.mascot-wrap{position:relative; width:148px; height:150px; margin:6px auto 4px;}
+.mascot-wrap::before{
+  content:"";
+  position:absolute; inset:6px;
+  border-radius:50%;
+  background:repeating-radial-gradient(circle, rgba(143,64,89,.05) 0 1px, transparent 1px 7px);
+}
+.mascot-wrap svg{position:relative; z-index:1; width:100%; height:100%;}
+
+.title-row{display:flex; align-items:center; justify-content:center; gap:10px;}
+.cover-title{
+  font-size:clamp(48px,15vw,62px);
+  font-weight:800;
+  color:var(--rose);
+  margin:0;
+  line-height:1;
+}
+.mini-divider{display:flex; align-items:center; justify-content:center; gap:8px; margin:6px 0 10px;}
+.mini-divider .dash{width:24px; height:1.5px; background:var(--rose-line);}
+.cover-subtitle{
+  font-size:22px; font-weight:700; color:var(--rose); margin:0 0 2px;
+}
+.cover-script{font-size:21px; color:var(--rose); margin:0 0 14px;}
+.dotted-divider{border-bottom:2px dotted var(--rose-line); width:72%; margin:0 auto 16px;}
+.badge-pill{
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--rose-pale); color:var(--rose-deep);
+  font-weight:800; font-size:12.5px; letter-spacing:.05em;
+  padding:8px 16px; border-radius:999px; text-transform:uppercase;
+}
+
+.cover-instructions{
+  font-size:14.5px; line-height:1.55; color:var(--ink-soft);
+  text-align:center; max-width:36ch; margin:16px auto 0;
+}
+
+.btn{border:none; border-radius:999px; padding:15px 22px; font-size:15.5px; font-weight:700; cursor:pointer; transition:transform .15s, filter .15s, opacity .15s;}
+.btn:active{transform:scale(.97);}
+.btn-block{width:100%;}
+.btn-primary{background:var(--rose); color:#fff;}
+.btn-primary:hover{filter:brightness(1.07);}
+.btn-ghost-text{background:none; border:none; color:var(--rose-deep); font-size:13.5px; font-weight:700; text-decoration:underline; cursor:pointer; padding:6px;}
+
+/* ============================= GRID SCREEN ============================= */
+.grid-topbar{display:flex; align-items:flex-end; justify-content:space-between; gap:10px;}
+.grid-title{font-size:20px; font-weight:700; color:var(--rose); margin:0;}
+.grid-sub{font-size:12.5px; color:var(--muted); margin:2px 0 0;}
+.btn-reshuffle{
+  flex:none; background:var(--card-white); border:1.5px solid var(--rose-line); color:var(--rose-deep);
+  font-weight:700; font-size:13px; padding:9px 14px; border-radius:999px; cursor:pointer;
+}
+.btn-reshuffle:hover{border-color:var(--rose);}
+
+.viewed-track{display:flex; align-items:center; gap:10px;}
+.viewed-bar{flex:1; height:6px; border-radius:4px; background:var(--rose-pale); overflow:hidden;}
+.viewed-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--rose),var(--rose-deep)); transition:width .4s ease;}
+.viewed-label{font-size:12px; color:var(--muted); white-space:nowrap; font-weight:700;}
+
+.cards-area{position:relative; min-height:300px;}
+.shuffle-stack{
+  position:absolute; top:80px; left:50%; transform:translateX(-50%);
+  width:84px; height:108px;
+}
+.shuffle-card-back{
+  position:absolute; inset:0; border-radius:12px;
+  background:var(--card-white); border:2px solid var(--rose-line);
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .3s ease;
+}
+.shuffle-card-back svg{width:60%; height:60%;}
+.shuffle-card-back:nth-child(1){transform:rotate(-7deg) translate(-5px,4px); z-index:1;}
+.shuffle-card-back:nth-child(2){transform:rotate(5deg) translate(5px,-3px); z-index:2;}
+.shuffle-card-back:nth-child(3){transform:rotate(-2deg) translate(-2px,-6px); z-index:3;}
+.shuffle-card-back:nth-child(4){transform:rotate(3deg) translate(3px,3px); z-index:4;}
+.shuffle-stack.is-shuffling .shuffle-card-back{animation:shuffleJitter 1.05s ease-in-out;}
+.shuffle-stack.is-shuffling .shuffle-card-back:nth-child(2){animation-delay:.05s;}
+.shuffle-stack.is-shuffling .shuffle-card-back:nth-child(3){animation-delay:.1s;}
+.shuffle-stack.is-shuffling .shuffle-card-back:nth-child(4){animation-delay:.15s;}
+@keyframes shuffleJitter{
+  0%{transform:translate(0,0) rotate(0deg);}
+  20%{transform:translate(-12px,-7px) rotate(-16deg);}
+  40%{transform:translate(9px,5px) rotate(12deg);}
+  60%{transform:translate(-7px,7px) rotate(-9deg);}
+  80%{transform:translate(6px,-5px) rotate(7deg);}
+  100%{transform:translate(0,0) rotate(0deg);}
+}
+
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  opacity:1;
+  transition:opacity .25s ease;
+}
+.cards-grid.is-fading{opacity:0;}
+@media (max-width:400px){
+  .cards-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+.grid-tile{
+  position:relative;
+  aspect-ratio:3/4;
+  background:var(--card-white);
+  border:2px solid var(--rose-line);
+  border-radius:16px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  cursor:pointer;
+  box-shadow:var(--shadow-soft);
+  transform:rotate(var(--rot,0deg));
+  transition:transform .2s ease, box-shadow .2s ease, opacity .2s;
+  animation:dealIn .45s both;
+  animation-delay:var(--delay,0s);
+  padding:0;
+}
+.grid-tile:hover{transform:rotate(0deg) translateY(-4px) scale(1.04); box-shadow:var(--shadow-deep);}
+.grid-tile.is-viewed{opacity:.78;}
+@keyframes dealIn{
+  from{opacity:0; transform:translateY(14px) scale(.82) rotate(var(--rot,0deg));}
+  to{opacity:1; transform:translateY(0) scale(1) rotate(var(--rot,0deg));}
+}
+.tile-mascot{width:42%; height:42%;}
+.tile-viewed-badge{
+  position:absolute; top:6px; right:6px;
+  width:18px; height:18px; border-radius:50%;
+  background:var(--rose-deep); color:#fff;
+  font-size:10px; display:flex; align-items:center; justify-content:center;
+  opacity:0; transform:scale(0); transition:all .2s ease;
+}
+.grid-tile.is-viewed .tile-viewed-badge{opacity:1; transform:scale(1);}
+
+.back-link-wrap{text-align:center; margin-top:6px;}
+
+/* ============================= MODAL ============================= */
+.modal-overlay{
+  position:fixed; inset:0;
+  background:rgba(91,58,68,.38);
+  display:flex; align-items:center; justify-content:center;
+  padding:24px; z-index:60;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s ease;
+}
+.modal-overlay.is-open{opacity:1; pointer-events:auto;}
+.modal-card-slot{
+  width:min(360px,86vw); height:min(480px,72vh);
+  perspective:1600px;
+  transform:scale(.85);
+  transition:transform .3s ease;
+}
+.modal-overlay.is-open .modal-card-slot{transform:scale(1);}
+.modal-card{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.4,.2,.2,1);}
+.modal-card.is-flipped{transform:rotateY(180deg);}
+.m-face{position:absolute; inset:0; backface-visibility:hidden; border-radius:26px; overflow:hidden; box-shadow:var(--shadow-deep); background:var(--card-white); border:2px solid var(--rose-line);}
+.m-back{transform:rotateY(0deg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; position:relative;}
+.m-back .deco-heart:nth-child(1){top:10%; left:14%; font-size:16px;}
+.m-back .deco-heart:nth-child(2){top:8%; left:76%; font-size:14px;}
+.m-back .deco-heart:nth-child(3){bottom:12%; left:18%; font-size:13px;}
+.m-back .deco-heart:nth-child(4){bottom:10%; left:74%; font-size:15px;}
+.m-back-mascot{width:110px; height:112px;}
+.m-back-word{font-size:26px; font-weight:800; color:var(--rose); font-family:'Fraunces',serif;}
+.m-front{transform:rotateY(180deg); display:flex; flex-direction:column;}
+.m-close{
+  position:absolute; top:12px; right:12px; z-index:2;
+  width:30px; height:30px; border-radius:50%;
+  background:var(--rose-pale); color:var(--rose-deep); border:none;
+  font-size:14px; cursor:pointer;
+}
+.m-close:hover{background:var(--rose-soft);}
+.m-panels{position:relative; flex:1; overflow:hidden; margin-top:36px;}
+.m-panel{position:absolute; inset:0; display:flex; flex-direction:column; padding:14px 24px 26px; text-align:center; transition:transform .5s ease, opacity .45s ease;}
+.m-question{transform:translateY(0); opacity:1; pointer-events:auto;}
+.m-answer{transform:translateY(105%); opacity:0; pointer-events:none;}
+.m-panels.is-revealed .m-question{transform:translateY(-105%); opacity:0; pointer-events:none;}
+.m-panels.is-revealed .m-answer{transform:translateY(0); opacity:1; pointer-events:auto;}
+.m-eyebrow{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--rose-soft-deep); font-weight:800; margin:0 0 10px;}
+.m-eyebrow-answer{color:var(--rose-deep);}
+.m-text{
+  font-family:'Fraunces',serif; font-size:clamp(18px,4.8vw,21px); line-height:1.4;
+  font-weight:500; color:var(--face-dark); margin:0; flex:1; overflow-y:auto;
+}
+.btn-card-rose{
+  margin-top:16px; align-self:center;
+  border:1.5px solid var(--rose); background:transparent; color:var(--rose-deep);
+  border-radius:999px; padding:12px 20px; font-size:14px; font-weight:700; cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.btn-card-rose:hover{background:var(--rose); color:#fff;}
+.btn-card-rose.is-final{background:var(--rose); color:#fff;}
+.btn-card-rose.is-final:hover{filter:brightness(1.08);}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important;}
+}
+</style>
+</head>
+<body>
+
+<main class="app-shell">
+
+  <!-- ============================= COVER SCREEN ============================= -->
+  <section id="screen-cover" class="screen">
+
+    <div class="cover-card">
+      <span class="hole-punch" aria-hidden="true"></span>
+      <div class="hearts-ring" aria-hidden="true">
+        <span class="deco-heart">♥</span><span class="deco-heart">♥</span><span class="deco-heart">♥</span>
+        <span class="deco-heart">♥</span><span class="deco-heart">♥</span><span class="deco-heart">♥</span><span class="deco-heart">♥</span>
+      </div>
+
+      <div class="mascot-wrap" id="coverMascotWrap"></div>
+
+      <div class="title-row">
+        <span class="spark">✦</span>
+        <h1 class="cover-title display">AVC</h1>
+        <span class="spark">✦</span>
+      </div>
+
+      <div class="mini-divider"><span class="dash"></span><span class="heart-tiny">♥</span><span class="dash"></span></div>
+
+      <p class="cover-subtitle display">Perguntas &amp; Respostas</p>
+      <p class="cover-script script">saiba reconhecer, saiba agir <span class="heart-tiny">♥</span></p>
+
+      <div class="dotted-divider"></div>
+
+      <span class="badge-pill"><span class="spark-sm">✧</span> Expo UNIFG 2026 <span class="spark-sm">✧</span></span>
+    </div>
+
+    <p class="cover-instructions">Embaralhe o baralho e escolha, na hora que quiser, qual carta abrir. Cada carta traz uma pergunta sobre o AVC — toque para revelar a resposta.</p>
+
+    <button id="btnShuffleStart" class="btn btn-primary btn-block">🔀 Embaralhar e escolher uma carta</button>
+  </section>
+
+  <!-- ============================= GRID SCREEN ============================= -->
+  <section id="screen-grid" class="screen hidden">
+    <div class="grid-topbar">
+      <div>
+        <p class="grid-title display">Escolha uma carta</p>
+        <p class="grid-sub">toque em qualquer carta para abrir</p>
+      </div>
+      <button class="btn-reshuffle" id="btnReshuffle">🔀 Embaralhar</button>
+    </div>
+
+    <div class="viewed-track">
+      <div class="viewed-bar"><div class="viewed-fill" id="viewedFill"></div></div>
+      <span class="viewed-label" id="viewedLabel">0 de 11 vistas</span>
+    </div>
+
+    <div class="cards-area" id="cardsArea">
+      <div class="shuffle-stack hidden" id="shuffleStack">
+        <div class="shuffle-card-back" id="shuffleBack1"></div>
+        <div class="shuffle-card-back" id="shuffleBack2"></div>
+        <div class="shuffle-card-back" id="shuffleBack3"></div>
+        <div class="shuffle-card-back" id="shuffleBack4"></div>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+
+    <div class="back-link-wrap">
+      <button class="btn-ghost-text" id="btnBackToCover">← voltar à capa</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================= MODAL ============================= -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card-slot">
+    <div class="modal-card" id="modalCard">
+      <div class="m-face m-back">
+        <div class="deco-heart">♥</div><div class="deco-heart">♥</div><div class="deco-heart">♥</div><div class="deco-heart">♥</div>
+        <div class="m-back-mascot" id="modalBackMascot"></div>
+        <span class="m-back-word">AVC</span>
+      </div>
+      <div class="m-face m-front">
+        <button class="m-close" id="btnCloseModal" aria-label="Fechar carta">✕</button>
+        <div class="m-panels" id="modalPanels">
+          <div class="m-panel m-question">
+            <p class="m-eyebrow">pergunta</p>
+            <p class="m-text" id="modalQuestion"></p>
+            <button class="btn-card-rose" id="btnModalReveal">Revelar resposta</button>
+          </div>
+          <div class="m-panel m-answer">
+            <p class="m-eyebrow m-eyebrow-answer">resposta</p>
+            <p class="m-text" id="modalAnswer"></p>
+            <button class="btn-card-rose is-final" id="btnModalDone">✓ Entendi, fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================= MASCOT SVG TEMPLATES ============================= */
+function mascotFull(){
+  return '<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">' +
+    '<ellipse cx="60" cy="58" rx="40" ry="32" fill="#f1cdd6" stroke="#d99aac" stroke-width="2.5"/>' +
+    '<path d="M35 45 Q45 33 56 44" stroke="#d99aac" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M50 38 Q63 25 77 39" stroke="#d99aac" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M70 47 Q81 38 89 49" stroke="#d99aac" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M44 56 q4 -5 8 0" stroke="#3d2630" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M68 56 q4 -5 8 0" stroke="#3d2630" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M50 68 q10 8 20 0" stroke="#3d2630" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="42" cy="64" rx="4" ry="2.5" fill="#d99aac" opacity=".55"/>' +
+    '<ellipse cx="78" cy="64" rx="4" ry="2.5" fill="#d99aac" opacity=".55"/>' +
+    '<path d="M26 70 Q15 78 13 90" stroke="#d99aac" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="12" cy="93" r="4" fill="#f1cdd6" stroke="#d99aac" stroke-width="2"/>' +
+    '<path d="M94 70 Q105 78 107 90" stroke="#d99aac" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="108" cy="93" r="4" fill="#f1cdd6" stroke="#d99aac" stroke-width="2"/>' +
+    '<path d="M46 88 Q38 102 36 116" stroke="#d99aac" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="32" cy="120" rx="7" ry="4" fill="#f1cdd6" stroke="#d99aac" stroke-width="2"/>' +
+    '<path d="M74 88 Q82 102 84 116" stroke="#d99aac" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="88" cy="120" rx="7" ry="4" fill="#f1cdd6" stroke="#d99aac" stroke-width="2"/>' +
+  '</svg>';
+}
+
+function mascotHead(){
+  return '<svg viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg">' +
+    '<ellipse cx="60" cy="50" rx="38" ry="30" fill="#f1cdd6" stroke="#d99aac" stroke-width="2.5"/>' +
+    '<path d="M36 38 Q46 27 57 37" stroke="#d99aac" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M51 31 Q63 19 76 32" stroke="#d99aac" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path d="M44 48 q4 -5 8 0" stroke="#3d2630" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M68 48 q4 -5 8 0" stroke="#3d2630" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M50 60 q10 8 20 0" stroke="#3d2630" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="42" cy="56" rx="4" ry="2.5" fill="#d99aac" opacity=".55"/>' +
+    '<ellipse cx="78" cy="56" rx="4" ry="2.5" fill="#d99aac" opacity=".55"/>' +
+  '</svg>';
+}
+
+document.getElementById("coverMascotWrap").innerHTML = mascotFull();
+document.getElementById("modalBackMascot").innerHTML = mascotFull();
+["shuffleBack1","shuffleBack2","shuffleBack3","shuffleBack4"].forEach(function(id){
+  document.getElementById(id).innerHTML = mascotHead();
+});
+
+/* ============================= DATA ============================= */
+var DECK = [
+  { q:"O que é o AVC?", a:"O AVC (Acidente Vascular Cerebral), popularmente conhecido como derrame, acontece quando o fluxo sanguíneo para o cérebro é interrompido." },
+  { q:"Quais são os dois tipos de AVC?", a:"AVC isquêmico e AVC hemorrágico. O isquêmico ocorre quando um vaso sanguíneo entope, e o hemorrágico acontece quando um vaso se rompe, causando sangramento no cérebro." },
+  { q:"Qual técnica pode ser usada para identificar um possível AVC?", a:"A técnica S.A.M.U. (Sorriso, Abraço, Mensagem e Urgência)." },
+  { q:'O que significa a letra "S" da técnica S.A.M.U.?', a:"S significa Sorriso. Deve-se pedir para a pessoa sorrir; se a boca estiver torta, pode ser um sinal de AVC." },
+  { q:'O que significa a letra "A" da técnica S.A.M.U.?', a:"A significa Abraço. Deve-se pedir para a pessoa levantar os braços; se um deles cair ou estiver sem força, é um sinal de alerta." },
+  { q:'O que significa a letra "M" da técnica S.A.M.U.?', a:"M significa Mensagem. Deve-se pedir para a pessoa repetir uma frase simples; fala enrolada ou confusa pode indicar AVC." },
+  { q:'O que significa a letra "U" da técnica S.A.M.U.?', a:"U significa Urgência. Ao suspeitar de AVC, deve-se ligar imediatamente para o SAMU pelo número 192." },
+  { q:"O que não deve ser feito diante de um caso suspeito de AVC?", a:"Não se deve dar AAS ou aspirina, tentar baixar a pressão, oferecer água ou comida, deixar a pessoa dormir, esperar os sintomas passarem ou usar carro próprio quando houver acesso ao SAMU." },
+  { q:"Cite três formas de prevenir o AVC.", a:"Controlar a pressão arterial e o diabetes, praticar exercícios físicos regularmente e evitar o cigarro." },
+  { q:"Por que não se deve oferecer água ou comida a uma pessoa com suspeita de AVC?", a:"Porque existe alto risco de engasgo e sufocamento." },
+  { q:"Qual número deve ser acionado em caso de suspeita de AVC?", a:"O número 192, do SAMU." }
+];
+
+var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var SHUFFLE_MS = REDUCED ? 0 : 1050;
+var FLIP_DELAY = REDUCED ? 0 : 380;
+var FLIP_MS = REDUCED ? 0 : 600;
+
+/* ============================= STATE ============================= */
+var state = {
+  order: [],
+  viewed: {},
+  activeIndex: null,
+  busy: false
+};
+
+/* ============================= DOM REFS ============================= */
+var el = {};
+[
+  "screen-cover","screen-grid",
+  "btnShuffleStart","btnBackToCover",
+  "btnReshuffle","viewedFill","viewedLabel",
+  "cardsArea","shuffleStack","cardsGrid",
+  "modalOverlay","modalCard","modalPanels","modalQuestion","modalAnswer",
+  "btnModalReveal","btnModalDone","btnCloseModal"
+].forEach(function(id){ el[toCamel(id)] = document.getElementById(id); });
+
+function toCamel(id){ return id.replace(/-([a-z])/g, function(_,c){ return c.toUpperCase(); }); }
+
+/* ============================= HELPERS ============================= */
+function shuffleArray(arr){
+  for(var i = arr.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i+1));
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function showScreen(name){
+  ["screenCover","screenGrid"].forEach(function(key){
+    el[key].classList.toggle("hidden", key !== name);
+  });
+}
+
+/* ============================= GRID BUILD ============================= */
+var ROTATIONS = [-3,2,-2,3,-1,2,-3,1,-2,3,-1];
+
+function buildTile(origIndex, pos){
+  var tile = document.createElement("button");
+  tile.type = "button";
+  tile.className = "grid-tile" + (state.viewed[origIndex] ? " is-viewed" : "");
+  tile.style.setProperty("--rot", ROTATIONS[pos % ROTATIONS.length] + "deg");
+  tile.style.setProperty("--delay", (pos * 0.055) + "s");
+  tile.setAttribute("aria-label", "Carta número " + (origIndex+1));
+  tile.innerHTML =
+    '<span class="tile-mascot">' + mascotHead() + '</span>' +
+    '<span class="tile-viewed-badge">✓</span>';
+  tile.addEventListener("click", function(){ openCard(origIndex); });
+  return tile;
+}
+
+function dealGrid(){
+  el.cardsGrid.innerHTML = "";
+  state.order.forEach(function(origIndex, pos){
+    el.cardsGrid.appendChild(buildTile(origIndex, pos));
+  });
+}
+
+function newOrder(){
+  state.order = shuffleArray(DECK.map(function(_,i){ return i; }));
+}
+
+function playShuffleThenDeal(){
+  el.cardsGrid.classList.add("is-fading");
+  el.shuffleStack.classList.remove("hidden");
+  requestAnimationFrame(function(){ el.shuffleStack.classList.add("is-shuffling"); });
+  setTimeout(function(){
+    el.shuffleStack.classList.remove("is-shuffling");
+    el.shuffleStack.classList.add("hidden");
+    newOrder();
+    dealGrid();
+    el.cardsGrid.classList.remove("is-fading");
+  }, SHUFFLE_MS);
+}
+
+/* ============================= VIEWED PROGRESS ============================= */
+function updateViewedProgress(){
+  var count = Object.keys(state.viewed).length;
+  el.viewedLabel.textContent = count + " de " + DECK.length + " vistas";
+  el.viewedFill.style.width = ((count/DECK.length)*100) + "%";
+}
+
+function markViewed(origIndex){
+  if(state.viewed[origIndex]) return;
+  state.viewed[origIndex] = true;
+  updateViewedProgress();
+  var tile = el.cardsGrid.querySelector('[aria-label="Carta número ' + (origIndex+1) + '"]');
+  if(tile) tile.classList.add("is-viewed");
+}
+
+/* ============================= MODAL FLOW ============================= */
+function openCard(origIndex){
+  if(state.busy) return;
+  state.busy = true;
+  state.activeIndex = origIndex;
+  var card = DECK[origIndex];
+  el.modalQuestion.textContent = card.q;
+  el.modalAnswer.textContent = card.a;
+  el.modalPanels.classList.remove("is-revealed");
+  el.modalCard.classList.remove("is-flipped");
+
+  el.modalOverlay.classList.remove("hidden");
+  requestAnimationFrame(function(){ el.modalOverlay.classList.add("is-open"); });
+
+  setTimeout(function(){
+    el.modalCard.classList.add("is-flipped");
+    setTimeout(function(){
+      markViewed(origIndex);
+      el.btnCloseModal.focus();
+      state.busy = false;
+    }, FLIP_MS);
+  }, FLIP_DELAY);
+}
+
+function closeModal(){
+  if(state.activeIndex === null) return;
+  el.modalOverlay.classList.remove("is-open");
+  setTimeout(function(){
+    el.modalOverlay.classList.add("hidden");
+    state.activeIndex = null;
+  }, 260);
+}
+
+function revealModalAnswer(){
+  el.modalPanels.classList.add("is-revealed");
+}
+
+/* ============================= EVENTS ============================= */
+el.btnShuffleStart.addEventListener("click", function(){
+  showScreen("screenGrid");
+  playShuffleThenDeal();
+});
+el.btnReshuffle.addEventListener("click", playShuffleThenDeal);
+el.btnBackToCover.addEventListener("click", function(){ showScreen("screenCover"); });
+
+el.btnModalReveal.addEventListener("click", revealModalAnswer);
+el.btnModalDone.addEventListener("click", closeModal);
+el.btnCloseModal.addEventListener("click", closeModal);
+el.modalOverlay.addEventListener("click", function(e){
+  if(e.target === el.modalOverlay) closeModal();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && el.modalOverlay.classList.contains("is-open")) closeModal();
+});
+
+/* ============================= INIT ============================= */
+updateViewedProgress();
+
+})();
+</script>
+</body>
+</html>
